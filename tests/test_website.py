@@ -30,3 +30,9 @@ def test_indexnow_key_file_matches_workflow():
     workflow = (DOCS.parent / ".github" / "workflows" / "indexnow.yml").read_text(encoding="utf-8")
     key = re.search(r"^\s*KEY:\s*(\w+)", workflow, re.M).group(1)
     assert (DOCS / f"{key}.txt").read_text(encoding="utf-8").strip() == key
+
+
+def test_faq_structured_data_matches_visible_faq():
+    faq = next(b for b in _structured_data() if b["@type"] == "FAQPage")
+    visible = re.findall(r"<summary>(.*?)</summary>", HTML)
+    assert [q["name"] for q in faq["mainEntity"]] == visible

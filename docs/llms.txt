@@ -9,7 +9,7 @@ Current version: 1.4
 ## What it does
 
 - Reads the `.SRT` file a DJI drone saves next to each `.MP4` (when "Video Subtitles" is on in DJI Fly) and finds it automatically.
-- Supports both SRT formats: the newer bracket format (Neo, Neo 2, Mini 3 / 4 Pro, Air 3, Avata 2…) and the classic one (Mini 2, Air 2…). Tested most on the DJI Neo 2.
+- Supports both SRT formats: the newer bracket format (Neo, Neo 2, Mini 3 / 4 Pro, Air 3, Avata 2…) and the classic GPS(…) one (Mini 2, Air 2…). Tested most on the DJI Neo 2.
 - Draws a flight-path mini-map over a street map or satellite imagery, with the takeoff point and current position.
 - Can show the flight in 3D: the path at its real height over the map, seen by a camera that follows the drone from behind, optionally over real terrain (AWS Terrain Tiles) and 3D buildings (OpenStreetMap).
 - Shows GPS lock and the speed measured by the drone (read from the MP4). Adding the DJI Fly flight log (`FlightRecord_….txt`) also shows satellite count and battery level; this needs a free DJI API key from developer.dji.com because DJI encrypts the logs.
@@ -44,13 +44,17 @@ SkyStamp has no servers, no accounts, no analytics and no crash reporting. Video
 
 ## FAQ
 
+### What is a DJI SRT file?
+
+A subtitle file (.SRT) that a DJI drone saves next to every video when Video Subtitles is on in DJI Fly. It holds a new entry for every frame or so, with the flight data of that moment: GPS position, altitude and camera settings (ISO, shutter, aperture); older drones also record distance from home and speed. A video player only shows it as plain text. SkyStamp reads it and turns it into a styled overlay with a live flight-path map.
+
 ### How do I add the SRT flight data to my DJI video?
 
 Turn on Video Subtitles in the DJI Fly camera settings before you record. The drone then saves a .SRT file next to every .MP4. Open the video in SkyStamp, which picks up the SRT automatically, choose a style and click Create video.
 
 ### Which DJI drones does it work with?
 
-Any DJI drone that records an SRT file: the newer bracket format (Neo, Neo 2, Mini 3 and 4 Pro, Air 3, Avata 2…) and the older one (Mini 2, Air 2…). It is tested most on the DJI Neo 2. If your model shows wrong data, please open an issue with a short sample SRT.
+Any DJI drone that records an SRT file: the newer bracket format (Neo, Neo 2, Mini 3 and 4 Pro, Air 3, Avata 2…) and the older GPS(…) one (Mini 2, Air 2…). It is tested most on the DJI Neo 2. If your model shows wrong data, please open an issue with a short sample SRT.
 
 ### My drone didn't create an SRT file. What now?
 
